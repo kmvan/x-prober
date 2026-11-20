@@ -1,36 +1,34 @@
 {
-  "name": "kmvan/prober",
-  "description": "This is a probe program for PHP environment. It can show your server information and readable easily. And the most important thing is that it's like iphone iPhone X/XS/XS Max/XR/11/11 Pro/11 Pro Max !",
-  "type": "project",
-  "license": "GPL-2.0",
-  "authors": [
-    {
-      "name": "Km.Van",
-      "email": "kmvan.com@gmail.com"
+    "name": "kmvan/prober",
+    "description": "This is a probe program for PHP environment. It can show your server information and readable easily. And the most important thing is that it's like iphone iPhone X/XS/XS Max/XR/11/11 Pro/11 Pro Max !",
+    "type": "project",
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.95"
+    },
+    "license": "GPL-2.0",
+    "autoload": {
+        "psr-4": {
+            "InnStudio\\Prober\\": "src/",
+            "InnStudio\\Prober\\Components\\": "src/Components/",
+            "InnStudio\\Prober\\Compiler\\": "compiler/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Km.Van",
+            "email": "kmvan.com@gmail.com"
+        }
+    ],
+    "archive": {
+        "exclude": [
+            "/dist",
+            "node_modules"
+        ]
+    },
+    "require": {},
+    "scripts": {
+        "fix": [
+            "php-cs-fixer fix --config .php-cs-fixer.dist.php --verbose"
+        ]
     }
-  ],
-  "minimum-stability": "stable",
-  "prefer-stable": true,
-  "archive": {
-    "exclude": [
-      "/dist",
-      "node_modules"
-    ]
-  },
-  "require": {
-    "php": ">=8.5",
-    "friendsofphp/php-cs-fixer": "^3.8"
-  },
-  "autoload": {
-    "psr-4": {
-      "InnStudio\\Prober\\": "src/",
-      "InnStudio\\Prober\\Components\\": "src/Components/",
-      "InnStudio\\Prober\\Compiler\\": "compiler/"
-    }
-  },
-  "scripts": {
-    "fix": [
-      "php-cs-fixer fix --config .php-cs-fixer54.php --verbose"
-    ]
-  }
 }
