@@ -261,6 +261,7 @@ final class UtilsCpu
         $searchImplementer = self::match($content, 'CPU implementer');
         $implementer = \count($searchImplementer) ? $searchImplementer[0] : '';
         $implementer = isset(self::$HW_IMPLEMENTER[$implementer]) ? self::$HW_IMPLEMENTER[$implementer] : '';
+
         if ( !$implementer) {
             return [];
         }
@@ -358,7 +359,7 @@ final class UtilsCpu
             $total = (float) $total / \count($server);
             $usage['idle'] = 100 - $total;
             $usage['user'] = $total;
-        // exec
+            // exec
         } else {
             if ( !\function_exists('exec')) {
                 return;
@@ -378,42 +379,42 @@ final class UtilsCpu
     public static function getLinuxUsage()
     {
         static $prev = null;
-        $statFile = '/proc/stat';
-        error_reporting(0);
-        if ( !is_readable($statFile)) {
-            error_reporting(\E_ALL);
 
-            return [
-                'usage' => 0,
-                'user' => 0,
-                'sys' => 0,
-                'idle' => 100,
-            ];
+        $statFile = '/proc/stat';
+        if ( !is_readable($statFile)) {
+            return ['usage' => 0, 'idle' => 100, 'user' => 0, 'sys' => 0];
         }
-        $stats1 = self::parseLinuxCpuStats($statFile);
-        if (null === $stats1) {
-            return [
-                'usage' => 0,
-                'user' => 0,
-                'sys' => 0,
-                'idle' => 100,
-            ];
+
+        $curr = self::parseLinuxCpuStats($statFile);
+        if (null === $curr) {
+            return ['usage' => 0, 'idle' => 100, 'user' => 0, 'sys' => 0];
         }
+
         if (null === $prev) {
-            $prev = $stats1;
-            sleep(1);
-            $stats1 = self::parseLinuxCpuStats($statFile);
+            $prev = $curr;
+            usleep(200000); // 200ms
+            $curr = self::parseLinuxCpuStats($statFile);
+            if (null === $curr) {
+                return ['usage' => 0, 'idle' => 100, 'user' => 0, 'sys' => 0];
+            }
         }
-        $stats2 = self::parseLinuxCpuStats($statFile);
-        $idle = $stats2['idle'] - $prev['idle'];
-        $sys = $stats2['sys'] - $prev['sys'];
-        $user = $stats2['user'] - $prev['user'];
+
+        $totalDelta = $curr['total'] - $prev['total'];
+        $idleDelta  = $curr['idle']  - $prev['idle'];
+        $userDelta  = $curr['user']  - $prev['user'];
+        $sysDelta   = $curr['sys']   - $prev['sys'];
+
+        $prev = $curr;
+
+        if ($totalDelta <= 0) {
+            return ['usage' => 0, 'idle' => 0, 'user' => 0, 'sys' => 0];
+        }
 
         return [
-            'usage' => round(100 * ($user + $sys) / ($user + $sys + $idle)),
-            'idle' => $idle,
-            'user' => $user,
-            'sys' => $sys,
+            'usage' => round(100 * ($totalDelta - $idleDelta) / $totalDelta),
+            'idle'  => round(100 * $idleDelta / $totalDelta),
+            'user'  => $userDelta,
+            'sys'   => $sysDelta,
         ];
     }
 
@@ -433,24 +434,46 @@ final class UtilsCpu
 
     private static function parseLinuxCpuStats($statFile)
     {
-        $lines = file($statFile, \FILE_IGNORE_NEW_LINES | \FILE_SKIP_EMPTY_LINES);
-        if ( !$lines) {
-            return;
+        $lines = @file($statFile, \FILE_IGNORE_NEW_LINES | \FILE_SKIP_EMPTY_LINES);
+        if ( !$lines || !isset($lines[0])) {
+            return null;
         }
+
         $line = $lines[0];
         if (0 !== strpos($line, 'cpu ')) {
-            return;
+            return null;
         }
-        $items = explode(' ', preg_replace('/\\s+/', ' ', $line));
-        array_shift($items);
-        $items = array_map('intval', $items);
-        $total = array_sum($items);
+
+        $items = preg_split('/\s+/', trim($line));
+        array_shift($items); // 去掉 cpu
+        $v = array_map('intval', $items);
+
+        if (count($v) < 4) {
+            return null;
+        }
+
+        $user    = $v[0];
+        $nice    = $v[1] ?? 0;
+        $sys     = $v[2];
+        $idle    = $v[3];
+        $iowait  = $v[4] ?? 0;
+        $irq     = $v[5] ?? 0;
+        $softirq = $v[6] ?? 0;
+        $steal   = $v[7] ?? 0;
+
+        // guest / guest_nice 已包含在 user / nice 中，不重复加
+        $total = $user + $nice + $sys + $idle + $iowait + $irq + $softirq + $steal;
 
         return [
-            'usage' => round(100 * ($total - $items[3]) / $total),
-            'user' => (int) $items[0],
-            'sys' => (int) $items[2],
-            'idle' => (int) $items[3],
+            'total'   => $total,
+            'user'    => $user,
+            'nice'    => $nice,
+            'sys'     => $sys,
+            'idle'    => $idle,
+            'iowait'  => $iowait,
+            'irq'     => $irq,
+            'softirq' => $softirq,
+            'steal'   => $steal,
         ];
     }
 }
