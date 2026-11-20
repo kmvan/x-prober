@@ -1,8 +1,0 @@
-allowBuilds:
-  '@parcel/watcher': true
-  core-js: true
-  esbuild: true
-minimumReleaseAgeExclude:
-  - ultracite@7.9.2
-  - lucide-react@1.24.0
-  - vite@8.1.4
