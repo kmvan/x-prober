@@ -2,6 +2,7 @@
 
 namespace InnStudio\Prober\Components\ServerBenchmark;
 
+use Exception;
 use InnStudio\Prober\Components\Rest\RestResponse;
 use InnStudio\Prober\Components\Rest\StatusCode;
 use InnStudio\Prober\Components\UserConfig\UserConfigApi;
@@ -43,10 +44,12 @@ final class ServerBenchmarkPerformanceAction
         // start benchmark
         try {
             $marks = ServerBenchmarkApi::getScore();
-        }finally {
-            ServerBenchmarkApi::setRunning(false);
+        }catch (Exception $e){
+            // pass, php5.4 has not finally
         }
         // end benchmark
+
+        ServerBenchmarkApi::setRunning(false);
 
         if (!$marks){
             $response
