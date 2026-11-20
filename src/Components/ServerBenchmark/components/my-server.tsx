@@ -1,5 +1,6 @@
 import { type MouseEvent, useMemo, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
+
 import { Button } from "@/Components/Button/components/index.js";
 import { ButtonStatus } from "@/Components/Button/components/types.js";
 import { serverFetch } from "@/Components/Fetch/server-fetch.js";
@@ -7,19 +8,20 @@ import { gettext } from "@/Components/Language/index.js";
 import { OK, TOO_MANY_REQUESTS } from "@/Components/Rest/http-status.js";
 import { useToastStore } from "@/Components/Toast/components/store.js";
 import { template } from "@/Components/Utils/components/template.js";
+
 import { ServerBenchmarkItem } from "./server-item.js";
-import { useServerBenchmarkStore } from "./store.js";
 import type { ServerBenchmarkMarksProps } from "./types.js";
+import { useServerBenchmark } from "./use-server-benchmark.js";
 
 export const ServerBenchmarkMyServer = () => {
   const [benchmarking, setBenchmarking] = useState(false);
   const open = useToastStore((s) => s.open);
 
-  const { setMaxMarks, maxMarks } = useServerBenchmarkStore(
+  const { setMaxMarks, maxMarks } = useServerBenchmark(
     useShallow((s) => ({
       maxMarks: s.maxMarks,
       setMaxMarks: s.setMaxMarks,
-    }))
+    })),
   );
 
   const [marks, setMarks] = useState<ServerBenchmarkMarksProps>({
@@ -29,9 +31,7 @@ export const ServerBenchmarkMyServer = () => {
   });
 
   // 1. 优化异步逻辑，移除 benchmarking 依赖，防止函数频繁重建
-  const handleBenchmarking = async (
-    e: MouseEvent<HTMLButtonElement>
-  ): Promise<void> => {
+  const handleBenchmarking = async (e: MouseEvent<HTMLButtonElement>): Promise<void> => {
     e.preventDefault();
     e.stopPropagation();
     // 如果已经在测试中，直接拦截
@@ -43,7 +43,7 @@ export const ServerBenchmarkMyServer = () => {
     try {
       const { data, status } = await serverFetch<{
         marks: ServerBenchmarkMarksProps;
-        seconds: number;
+        expiresAt: number;
       }>("benchmarkPerformance");
 
       if (status === OK && data?.marks) {
@@ -55,19 +55,23 @@ export const ServerBenchmarkMyServer = () => {
         return;
       }
 
-      if (status === TOO_MANY_REQUESTS && data?.seconds) {
+      if (status === TOO_MANY_REQUESTS && data?.expiresAt) {
         open(
           template(gettext("Please wait {{seconds}}s"), {
-            seconds: data.seconds,
-          })
+            seconds: data.expiresAt - Math.floor(Date.now() / 1000),
+          }),
         );
         return;
       }
 
       open(gettext("Network error, please try again later."));
-    } catch (error) {
+    } catch (err) {
+      if (err instanceof Error) {
+        open(err.message);
+        return;
+      }
       open(gettext("Network error, please try again later."));
-      console.error(error);
+      console.error(err);
     } finally {
       setBenchmarking(false);
     }
@@ -94,11 +98,6 @@ export const ServerBenchmarkMyServer = () => {
   );
 
   return (
-    <ServerBenchmarkItem
-      date={formattedDate}
-      header={header}
-      marks={marks}
-      maxMarks={maxMarks}
-    />
+    <ServerBenchmarkItem date={formattedDate} header={header} marks={marks} maxMarks={maxMarks} />
   );
 };

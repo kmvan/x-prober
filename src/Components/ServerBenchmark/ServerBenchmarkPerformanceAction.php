@@ -24,22 +24,36 @@ final class ServerBenchmarkPerformanceAction
     private function renderMarks()
     {
         set_time_limit(0);
-        $remainingSeconds = ServerBenchmarkApi::getRemainingSeconds();
+        $expiresAt = ServerBenchmarkApi::getExpiresAt();
         $response = new RestResponse();
-        if ($remainingSeconds) {
+
+        if ($expiresAt > time()) {
             $response
                 ->setStatus(StatusCode::TOO_MANY_REQUESTS)
                 ->setData([
-                    'seconds' => $remainingSeconds,
+                    'expiresAt' => $expiresAt,
                 ])
                 ->end();
         }
-        ServerBenchmarkApi::setExpired();
-        ServerBenchmarkApi::setIsRunning(true);
+
+        ServerBenchmarkApi::setExpiresAt();
+        ServerBenchmarkApi::setRunning(true);
+        $marks = null;
+
         // start benchmark
-        $marks = ServerBenchmarkApi::getPoints();
+        try {
+            $marks = ServerBenchmarkApi::getScore();
+        }finally {
+            ServerBenchmarkApi::setRunning(false);
+        }
         // end benchmark
-        ServerBenchmarkApi::setIsRunning(false);
+
+        if (!$marks){
+            $response
+                ->setStatus(StatusCode::INTERNAL_SERVER_ERROR)
+                ->end();
+        }
+
         $response
             ->setData([
                 'marks' => $marks,

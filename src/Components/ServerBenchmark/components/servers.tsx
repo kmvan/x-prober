@@ -10,13 +10,13 @@ import { UiError } from "@/Components/ui/error/index.js";
 import { ServerBenchmarkMyServer } from "./my-server.js";
 import { ServerBenchmarkItem } from "./server-item.js";
 import styles from "./servers.module.scss";
-import { useServerBenchmarkStore } from "./store.js";
+import { useServerBenchmark } from "./use-server-benchmark.js";
 import type { ServerBenchmarkProps } from "./types.js";
 
 export const ServerBenchmarkServers: FC = () => {
   const [fetchStatus, setFetchStatus] = useState<FetchStatus>("loading");
   const { servers, setServers, setMaxMarks, maxMarks } =
-    useServerBenchmarkStore(
+    useServerBenchmark(
       useShallow((s) => ({
         maxMarks: s.maxMarks,
         servers: s.servers,

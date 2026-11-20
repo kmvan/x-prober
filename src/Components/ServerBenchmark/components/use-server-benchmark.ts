@@ -13,7 +13,7 @@ type State = {
     server: ServerBenchmarkProps
   ) => void;
 };
-export const useServerBenchmarkStore = createImmerStore<State>((set) => ({
+export const useServerBenchmark = createImmerStore<State>((set) => ({
   benchmarking: false,
   maxMarks: 0,
   servers: [],
