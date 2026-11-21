@@ -1,4 +1,4 @@
 # nodes = [
-# ["node-1", "http://localhost:5174"],
-# ["node-3", "http://localhost:5174"],
+#   ["node-1", "http://localhost:5173"],
+#   ["node-3", "http://localhost:5173"],
 # ]

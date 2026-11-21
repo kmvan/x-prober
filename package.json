@@ -11,7 +11,7 @@
     "build": "vite build --config ./vite.config.dist.mjs",
     "build:php": "bash ./php-build.sh",
     "build:php-debug": "php ./Make.php build debug && echo '\nPlease access via http://localhost:8001/prober.php' && PHP_CLI_SERVER_WORKERS=4 php -S localhost:8001 -t dist",
-    "php-cs-fixer": "php-cs-fixer fix ./src --config=.php-cs-fixer.dist.php"
+    "php-cs-fixer": "vendor/bin/php-cs-fixer fix ./src --config=.php-cs-fixer.dist.php"
   },
   "browserslist": [
     "defaults"

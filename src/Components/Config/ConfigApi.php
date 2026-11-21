@@ -10,7 +10,7 @@ namespace InnStudio\Prober\Components\Config;
 class ConfigApi
 {
     public static $config = [
-        'APP_VERSION' => '10.0.4',
+        'APP_VERSION' => '10.1.0-beta.1',
         'APP_NAME' => 'X Prober',
         'APP_URL' => 'https://github.com/kmvan/x-prober',
         'AUTHOR_URL' => 'https://inn-studio.com/prober',

@@ -5,9 +5,31 @@ will be documented in this file
 
 ---
 
+## 10.1.0-beta.1 - 2026-11-21
+
+### 增加 / Add
+
+- 新增 xconfig.toml 用户配置 curl_connect_timeout 字段：全局获取远端数据连接超时设置，默认 10 秒
+- 新增 xconfig.toml 用户配置 curl_timeout 字段：全局获取远端数据总超时设置，默认 15 秒
+- 新增 xconfig.toml 用户配置 curl_ua 字段：全局获取远端数据使用的 user-agent，默认是 Mozilla/5.0 (X11; Linux x86_64; rv:160.0) Gecko/20100101 Firefox/160.0
+- 新增队列请求（该功能为测试）
+
+### 优化 / Optimize
+
+- 优化服务器跑分锁在某些特殊情况下会锁死问题
+- 优化 Linux 系统的 CPU 信息解析，减少文件读取次数
+- 优化 Linux 系统的存储解析，减少命令执行次数
+- 优化页面脚本加载逻辑，降低因阻塞导致等白屏时间
+
+### 更改 / Changes
+
+- 移除 biome 等格式化工具，更改为 oxlint、oxfmt 等 vite 系列工具
+- 更改 .php-cs-fixer.dist.php 配置规则
+
 ## 10.0.4 - 2026-08-16
 
 ### 修复 / Fix
+
 - 修复多节点磁盘信息计算错误问题
 - Fixed an issue where disk information was calculated incorrectly across nodes
 
@@ -16,35 +38,37 @@ will be documented in this file
 ## 10.0.3 - 2026-08-07
 
 ### 修复 / Fix
+
 - 修复温度传感器渲染错误问题
 - 修复版本号对比模块无法正确计算 1.00.1 双零的情况
 - Fix temperature sensor rendering error
 - Fixed an issue where the version number comparison module could not correctly calculate the double zeros in version 1.00.1.
 
 ### 优化 / Optimize
+
 - 优化部分UI间距
 - Optimize some UI gap
 
 ## 10.0.3-beta.1 - 2026-08-06
 
 ### 修复 / Fix
+
 - 修复温度传感器渲染错误问题
 - 修复版本号对比模块无法正确计算 1.00.1 双零的情况
 - Fix temperature sensor rendering error
 - Fixed an issue where the version number comparison module could not correctly calculate the double zeros in version 1.00.1.
-
-### 优化 / Optimize
-- 优化 import 路径为 .js 后缀
 
 ---
 
 ## 10.0.2 - 2026-08-02
 
 ### 修复 / Fix
+
 - 修复在 PHP8.5 下 curl_close() 出现的启用警告
 - Fixed the enable warning that occurred with `curl_close()` in PHP 8.5
 
 ### 优化 / Optimize
+
 - 优化 store
 - Optimize store
 

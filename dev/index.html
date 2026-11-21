@@ -55,18 +55,18 @@
 
     body {
       gap: var(--x-init-gutter);
-      padding: 0;
       margin: 0;
-      line-height: 1.5;
-      color: var(--x-init-body-fg);
       background: var(--x-init-body-bg);
+      padding: 0;
+      color: var(--x-init-body-fg);
+      line-height: 1.5;
     }
 
     #loading {
       display: flex;
-      gap: 0.5em;
-      align-items: center;
       justify-content: center;
+      align-items: center;
+      gap: 0.5em;
       height: 100svh;
       font-family:
         -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
@@ -75,20 +75,22 @@
     }
 
     #loading::before {
+      animation: spin 1s linear infinite;
       box-sizing: border-box;
-      width: 16px;
-      height: 16px;
-      content: "";
       border: 1px solid var(--x-init-loading-bg);
       border-top-color: var(--x-init-loading-fg);
       border-radius: 50%;
-      animation: spin 1s linear infinite;
+      width: 16px;
+      height: 16px;
+      content: "";
     }
   </style>
 </head>
 
 <body>
-  <div id="loading">Thinking...</div>
+  <div id="root">
+    <div id="loading">Thinking...</div>
+  </div>
 </body>
 
 </html>
