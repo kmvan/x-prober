@@ -6,6 +6,7 @@ use InnStudio\Prober\Components\Config\ConfigApi;
 use InnStudio\Prober\Components\Rest\RestResponse;
 use InnStudio\Prober\Components\Rest\StatusCode;
 use InnStudio\Prober\Components\UserConfig\UserConfigApi;
+use InnStudio\Prober\Components\Utils\UtilsApi;
 
 final class PhpInfoLatestPhpVersionAction
 {
@@ -21,7 +22,7 @@ final class PhpInfoLatestPhpVersionAction
                 ->setStatus(StatusCode::FORBIDDEN)
                 ->end();
         }
-        $content = file_get_contents('https://www.php.net/releases/?json');
+        $content = UtilsApi::get_remote_contents('https://www.php.net/releases/?json');
         if (!$content) {
             $response
                 ->setStatus(StatusCode::NO_CONTENT)
