@@ -279,16 +279,31 @@ final class UtilsCpu
         return ["{$implementer[1]}{$partName}{$features}"];
     }
 
-    public static function getCores()
+    public static function getProcCpuinfo()
     {
-        $filePath = '/proc/cpuinfo';
+        static $content = null;
+
+        if ($content !== null) {
+            return $content;
+        }
+
+        $path = '/proc/cpuinfo';
         error_reporting(0);
-        if (!is_readable($filePath)) {
+
+        if (!is_readable($path)) {
             error_reporting(\E_ALL);
 
-            return 0;
+            return false;
         }
-        $content = file_get_contents($filePath);
+
+        $content = file_get_contents($path);
+
+        return $content;
+    }
+
+    public static function getCores()
+    {
+        $content = self::getProcCpuinfo();
         if (!$content) {
             return 0;
         }
@@ -304,14 +319,7 @@ final class UtilsCpu
 
     public static function getModel()
     {
-        $filePath = '/proc/cpuinfo';
-        error_reporting(0);
-        if (!is_readable($filePath)) {
-            error_reporting(\E_ALL);
-
-            return '';
-        }
-        $content = file_get_contents($filePath);
+        $content = self::getProcCpuinfo();
         if (!$content) {
             return '';
         }
