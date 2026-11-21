@@ -28,7 +28,7 @@
     "require": {},
     "scripts": {
         "fix": [
-            "php-cs-fixer fix --config .php-cs-fixer.dist.php --verbose"
+            "vendor/bin/php-cs-fixer fix --config .php-cs-fixer.dist.php --verbose"
         ]
     }
 }
