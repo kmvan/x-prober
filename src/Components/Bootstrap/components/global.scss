@@ -41,15 +41,17 @@ html {
   font-size: 85%;
 }
 body {
-  display: grid;
-  place-content: safe center;
-  gap: var(--x-gutter);
   margin: 0;
   background: var(--x-body-bg);
   padding: 0;
   color: var(--x-body-fg);
   line-height: var(--x-line-height);
   font-family: var(--x-code-font-family);
+}
+#root {
+  display: grid;
+  place-content: safe center;
+  gap: var(--x-gutter);
 }
 a {
   cursor: pointer;

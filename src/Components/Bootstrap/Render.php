@@ -14,7 +14,7 @@ final class Render
         }
         $appName = ConfigApi::$config['APP_NAME'];
         $version = ConfigApi::$config['APP_VERSION'];
-        $loadScript = \defined('XPROBER_IS_DEV') && XPROBER_IS_DEV ? '' : "<script src='?action=script&amp;v={$version}'></script>";
+        $loadScript = \defined('XPROBER_IS_DEV') && XPROBER_IS_DEV ? '' : "<script src='?action=script&amp;v={$version}' type=module></script>";
         $loadStyle = \defined('XPROBER_IS_DEV') && XPROBER_IS_DEV ? '' : "<link rel='stylesheet' href='?action=style&amp;v={$version}'>";
         $globalConfig = WindowConfigApi::getGlobalConfig();
         echo <<<HTML
@@ -27,7 +27,6 @@ final class Render
 <meta name="renderer" content="webkit">
 <title>{$appName} {$version}</title>
 {$globalConfig}
-{$loadScript}
 <style>
 :root {
     --x-init-fg: oklch(0.1 0 0);
@@ -82,7 +81,10 @@ body {
 {$loadStyle}
 </head>
 <body>
-<div id=loading>Thinking...</div>
+<div id=root>
+    <div id=loading>Thinking...</div>
+</div>
+{$loadScript}
 </body>
 </html>
 HTML;
