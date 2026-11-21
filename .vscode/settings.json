@@ -1,5 +1,6 @@
 {
   "php-cs-fixer.config": ".php-cs-fixer.dist.php",
   "php-cs-fixer.allowRisky": true,
-  "php.suggest.basic": false
+  "php.suggest.basic": false,
+  "js/ts.tsdk.path": "node_modules/typescript"
 }
