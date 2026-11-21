@@ -44,14 +44,14 @@ final class ServerBenchmarkPerformanceAction
         // start benchmark
         try {
             $marks = ServerBenchmarkApi::getScore();
-        }catch (Exception $e){
+        } catch (Exception $e) {
             // pass, php5.4 has not finally
         }
         // end benchmark
 
         ServerBenchmarkApi::setRunning(false);
 
-        if (!$marks){
+        if (!$marks) {
             $response
                 ->setStatus(StatusCode::INTERNAL_SERVER_ERROR)
                 ->end();

@@ -17,11 +17,11 @@ final class UpdaterActionVersion
         $response = new RestResponse();
         foreach (ConfigApi::$config['APP_CONFIG_URLS'] as $url) {
             $content = UtilsApi::get_remote_contents($url);
-            if ( !$content) {
+            if (!$content) {
                 continue;
             }
             $json = json_decode($content, true);
-            if ( !$json) {
+            if (!$json) {
                 continue;
             }
             $response

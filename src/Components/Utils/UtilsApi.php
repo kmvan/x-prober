@@ -36,10 +36,10 @@ final class UtilsApi
             ]);
             $res = curl_exec($ch);
 
-            if (false === $res){
+            if (false === $res) {
                 self::compat_curl_close($ch);
                 return false;
-                }
+            }
 
             $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
             self::compat_curl_close($ch);
@@ -52,9 +52,9 @@ final class UtilsApi
             false,
             stream_context_create([
                 'http' => [
-                    'method'  => 'GET',
+                    'method' => 'GET',
                     'timeout' => $connectTimeout,
-                    'header'  => $ua,
+                    'header' => $ua,
                 ],
             ])
         );

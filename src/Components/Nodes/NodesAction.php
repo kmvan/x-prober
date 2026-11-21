@@ -15,13 +15,13 @@ final class NodesAction
         }
         $nodeId = filter_input(\INPUT_GET, 'nodeId');
         $response = new RestResponse();
-        if ( !$nodeId) {
+        if (!$nodeId) {
             $response
                 ->setStatus(StatusCode::BAD_REQUEST)
                 ->end();
         }
         $data = $this->getNodeData($nodeId);
-        if ( !$data) {
+        if (!$data) {
             $response
                 ->setStatus(StatusCode::NO_CONTENT)
                 ->end();
@@ -39,7 +39,7 @@ final class NodesAction
                 return isset($item['url'], $item['id']) && $item['id'] === $nodeId;
             }
         );
-        if ( !$node) {
+        if (!$node) {
             return;
         }
         $isDev = \defined('XPROBER_IS_DEV') && XPROBER_IS_DEV;

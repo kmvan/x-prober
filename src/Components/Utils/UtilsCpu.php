@@ -262,12 +262,12 @@ final class UtilsCpu
         $implementer = \count($searchImplementer) ? $searchImplementer[0] : '';
         $implementer = isset(self::$HW_IMPLEMENTER[$implementer]) ? self::$HW_IMPLEMENTER[$implementer] : '';
 
-        if ( !$implementer) {
+        if (!$implementer) {
             return [];
         }
         $searchPart = self::match($content, 'CPU part');
         $part = \count($searchPart) ? $searchPart[0] : '';
-        if ( !$part) {
+        if (!$part) {
             return [$implementer];
         }
         $parts = $implementer[0];
@@ -283,18 +283,18 @@ final class UtilsCpu
     {
         $filePath = '/proc/cpuinfo';
         error_reporting(0);
-        if ( !is_readable($filePath)) {
+        if (!is_readable($filePath)) {
             error_reporting(\E_ALL);
 
             return 0;
         }
         $content = file_get_contents($filePath);
-        if ( !$content) {
+        if (!$content) {
             return 0;
         }
         if (self::isArm($content)) {
             $cores = substr_count($content, 'processor');
-            if ( !$cores) {
+            if (!$cores) {
                 return 0;
             }
         }
@@ -306,18 +306,18 @@ final class UtilsCpu
     {
         $filePath = '/proc/cpuinfo';
         error_reporting(0);
-        if ( !is_readable($filePath)) {
+        if (!is_readable($filePath)) {
             error_reporting(\E_ALL);
 
             return '';
         }
         $content = file_get_contents($filePath);
-        if ( !$content) {
+        if (!$content) {
             return '';
         }
         if (self::isArm($content)) {
             $cores = substr_count($content, 'processor');
-            if ( !$cores) {
+            if (!$cores) {
                 return '';
             }
 
@@ -325,7 +325,7 @@ final class UtilsCpu
         }
         // cpu cores
         $cores = self::getCores();
-        if ( !$cores) {
+        if (!$cores) {
             return '';
         }
         // cpu model name
@@ -361,7 +361,7 @@ final class UtilsCpu
             $usage['user'] = $total;
             // exec
         } else {
-            if ( !\function_exists('exec')) {
+            if (!\function_exists('exec')) {
                 return;
             }
             $p = [];
@@ -381,7 +381,7 @@ final class UtilsCpu
         static $prev = null;
 
         $statFile = '/proc/stat';
-        if ( !is_readable($statFile)) {
+        if (!is_readable($statFile)) {
             return ['usage' => 0, 'idle' => 100, 'user' => 0, 'sys' => 0];
         }
 
@@ -400,9 +400,9 @@ final class UtilsCpu
         }
 
         $totalDelta = $curr['total'] - $prev['total'];
-        $idleDelta  = $curr['idle']  - $prev['idle'];
-        $userDelta  = $curr['user']  - $prev['user'];
-        $sysDelta   = $curr['sys']   - $prev['sys'];
+        $idleDelta = $curr['idle'] - $prev['idle'];
+        $userDelta = $curr['user'] - $prev['user'];
+        $sysDelta = $curr['sys'] - $prev['sys'];
 
         $prev = $curr;
 
@@ -412,9 +412,9 @@ final class UtilsCpu
 
         return [
             'usage' => round(100 * ($totalDelta - $idleDelta) / $totalDelta),
-            'idle'  => round(100 * $idleDelta / $totalDelta),
-            'user'  => $userDelta,
-            'sys'   => $sysDelta,
+            'idle' => round(100 * $idleDelta / $totalDelta),
+            'user' => $userDelta,
+            'sys' => $sysDelta,
         ];
     }
 
@@ -435,7 +435,7 @@ final class UtilsCpu
     private static function parseLinuxCpuStats($statFile)
     {
         $lines = @file($statFile, \FILE_IGNORE_NEW_LINES | \FILE_SKIP_EMPTY_LINES);
-        if ( !$lines || !isset($lines[0])) {
+        if (!$lines || !isset($lines[0])) {
             return null;
         }
 
@@ -452,28 +452,28 @@ final class UtilsCpu
             return null;
         }
 
-        $user    = $v[0];
-        $nice    = $v[1] ?? 0;
-        $sys     = $v[2];
-        $idle    = $v[3];
-        $iowait  = $v[4] ?? 0;
-        $irq     = $v[5] ?? 0;
+        $user = $v[0];
+        $nice = $v[1] ?? 0;
+        $sys = $v[2];
+        $idle = $v[3];
+        $iowait = $v[4] ?? 0;
+        $irq = $v[5] ?? 0;
         $softirq = $v[6] ?? 0;
-        $steal   = $v[7] ?? 0;
+        $steal = $v[7] ?? 0;
 
         // guest / guest_nice 已包含在 user / nice 中，不重复加
         $total = $user + $nice + $sys + $idle + $iowait + $irq + $softirq + $steal;
 
         return [
-            'total'   => $total,
-            'user'    => $user,
-            'nice'    => $nice,
-            'sys'     => $sys,
-            'idle'    => $idle,
-            'iowait'  => $iowait,
-            'irq'     => $irq,
+            'total' => $total,
+            'user' => $user,
+            'nice' => $nice,
+            'sys' => $sys,
+            'idle' => $idle,
+            'iowait' => $iowait,
+            'irq' => $irq,
             'softirq' => $softirq,
-            'steal'   => $steal,
+            'steal' => $steal,
         ];
     }
 }

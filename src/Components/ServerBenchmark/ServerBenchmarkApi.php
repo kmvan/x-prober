@@ -10,7 +10,7 @@ class ServerBenchmarkApi
     {
         static $path = '';
 
-        if (!$path){
+        if (!$path) {
             $filename = 'xp-benchmark-expires-at.' . hash('crc32', __FILE__);
             $path = sys_get_temp_dir() . \DIRECTORY_SEPARATOR . $filename;
         }
@@ -22,7 +22,7 @@ class ServerBenchmarkApi
     {
         static $path = '';
 
-        if (!$path){
+        if (!$path) {
             $filename = 'xp-benchmark-running.lock.' . hash('crc32', __FILE__);
             $path = sys_get_temp_dir() . \DIRECTORY_SEPARATOR . $filename;
         }
@@ -43,7 +43,7 @@ class ServerBenchmarkApi
 
     public static function getExpiresAt()
     {
-        if (!file_exists(self::getExpiresAtPath())){
+        if (!file_exists(self::getExpiresAtPath())) {
             return 0;
         }
 
@@ -53,7 +53,7 @@ class ServerBenchmarkApi
 
     public static function isExpired()
     {
-        if (!file_exists(self::getExpiresAtPath())){
+        if (!file_exists(self::getExpiresAtPath())) {
             return true;
         }
 
@@ -63,14 +63,14 @@ class ServerBenchmarkApi
 
     public static function isRunning()
     {
-        if (!file_exists(self::getRunningPath())){
+        if (!file_exists(self::getRunningPath())) {
             return false;
         }
 
         $content = (string) file_get_contents(self::getRunningPath());
 
         // 当内容为 '1' 且文件修改时间的后 10 秒，则作为运行中
-        if ('1' === $content && (filemtime(self::getRunningPath()) + 10) > time() ){
+        if ('1' === $content && (filemtime(self::getRunningPath()) + 10) > time()) {
             return true;
         }
 
@@ -101,9 +101,9 @@ class ServerBenchmarkApi
     public static function getWriteScore()
     {
         $tmpDir = sys_get_temp_dir();
-        $filename = 'xp-write-benchmark.' . hash('crc32', __FILE__ );
+        $filename = 'xp-write-benchmark.' . hash('crc32', __FILE__);
 
-        if ( !is_writable($tmpDir)) {
+        if (!is_writable($tmpDir)) {
             return 0;
         }
 
@@ -129,7 +129,7 @@ class ServerBenchmarkApi
 
         error_reporting(0);
 
-        if ( !is_readable($tmpDir)) {
+        if (!is_readable($tmpDir)) {
             error_reporting(\E_ALL);
 
             return 0;
@@ -138,7 +138,7 @@ class ServerBenchmarkApi
         $i = 0;
         $start = microtime(true);
 
-        if ( !file_exists($path)) {
+        if (!file_exists($path)) {
             file_put_contents($path, microtime());
         }
 
@@ -157,8 +157,8 @@ class ServerBenchmarkApi
             'cpu' => self::getMedian(
                 array_map(
                     function () {
-                    return self::getCpuScore();
-                },
+                        return self::getCpuScore();
+                    },
                     range(1, 3)
                 )
             ),
@@ -195,7 +195,7 @@ class ServerBenchmarkApi
         $sort = $arr;
         sort($sort);
         $count = count($sort);
-        $mid   = intdiv($count, 2);
+        $mid = intdiv($count, 2);
 
         return $count % 2
             ? (float) $sort[$mid]

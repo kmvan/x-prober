@@ -23,11 +23,11 @@ final class BrowserBenchmarkBrowsersAction
         }
         foreach (ConfigApi::$config['BROWSER_BENCHMARKS_URLS'] as $url) {
             $content = UtilsApi::get_remote_contents($url);
-            if ( !$content) {
+            if (!$content) {
                 continue;
             }
             $json = json_decode($content, true);
-            if ( !$json) {
+            if (!$json) {
                 continue;
             }
             $reponse
@@ -42,15 +42,15 @@ final class BrowserBenchmarkBrowsersAction
     private function getDevItems()
     {
         $path = Bootstrap::$dir . '/browser-benchmarks.json';
-        if ( !file_exists($path)) {
+        if (!file_exists($path)) {
             return [];
         }
         $data = file_get_contents($path);
-        if ( !$data) {
+        if (!$data) {
             return [];
         }
         $items = json_decode($data, true);
-        if ( !$items) {
+        if (!$items) {
             return [];
         }
 

@@ -34,20 +34,20 @@ final class UserConfigApi
 
     private static function getFilePath()
     {
-        if ( !\defined('XPROBER_DIR')) {
+        if (!\defined('XPROBER_DIR')) {
             return '';
         }
         $filename = self::$filename;
         if (\defined('XPROBER_IS_DEV') && XPROBER_IS_DEV) {
             $path = \dirname(XPROBER_DIR) . "/dev/{$filename}";
-            if ( !file_exists($path) || !is_readable($path)) {
+            if (!file_exists($path) || !is_readable($path)) {
                 return '';
             }
 
             return $path;
         }
         $path = XPROBER_DIR . "/{$filename}";
-        if ( !file_exists($path) || !is_readable($path)) {
+        if (!file_exists($path) || !is_readable($path)) {
             return '';
         }
 
@@ -62,7 +62,7 @@ final class UserConfigApi
 
         $path = self::getFilePath();
 
-        if ( !$path) {
+        if (!$path) {
             self::$conf = self::$defaults;
 
             return;
@@ -70,7 +70,7 @@ final class UserConfigApi
 
         $content = file_get_contents($path);
 
-        if ( !$content) {
+        if (!$content) {
             self::$conf = self::$defaults;
 
             return;
@@ -79,12 +79,12 @@ final class UserConfigApi
         // toml
         $conf = UtilsTomlParser::parse($content);
 
-        if ( !$conf) {
+        if (!$conf) {
             self::$conf = self::$defaults;
 
             return;
         }
-                $result = [];
+        $result = [];
 
         foreach ($conf as $k => $v) {
             $k = UtilsApi::camelToSnake($k);
