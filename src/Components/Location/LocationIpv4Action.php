@@ -28,8 +28,14 @@ final class LocationIpv4Action
                 ->setStatus(StatusCode::BAD_REQUEST)
                 ->end();
         }
+        $location = UtilsLocation::getLocation($ip);
+        if (!$location) {
+            $response
+                ->setStatus(StatusCode::INTERNAL_SERVER_ERROR)
+                ->end();
+        }
         $response
-            ->setData(UtilsLocation::getLocation($ip))
+            ->setData($location)
             ->end();
     }
 }
