@@ -29,12 +29,9 @@ final class UpdaterActionUpdate
         }
         $code = '';
         foreach (ConfigApi::$config['UPDATE_PHP_URLS'] as $url) {
-            $curl = curl_init($url);
-            curl_setopt($curl, \CURLOPT_RETURNTRANSFER, true);
-            $status = (int) curl_getinfo($curl, \CURLINFO_HTTP_CODE);
-            $code = (string) curl_exec($curl);
-            UtilsApi::compat_curl_close($curl);
-            if (StatusCode::OK !== $status || '' !== trim($code)) {
+            $code = UtilsApi::get_remote_contents($url);
+
+            if (0 === strpos($code, '<?php')) {
                 break;
             }
         }

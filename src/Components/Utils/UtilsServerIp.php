@@ -54,18 +54,7 @@ final class UtilsServerIp
 
     private static function getContent($url, $type)
     {
-        $content = '';
-        if (\function_exists('curl_init')) {
-            $ch = curl_init();
-            curl_setopt_array($ch, [
-                \CURLOPT_URL => $url,
-                \CURLOPT_RETURNTRANSFER => true,
-            ]);
-            $content = curl_exec($ch);
-            UtilsApi::compat_curl_close($ch);
-        } else {
-            $content = file_get_contents($url);
-        }
+        $content = UtilsApi::get_remote_contents($url);
 
         return (string) filter_var($content, \FILTER_VALIDATE_IP, [
             'flags' => 6 === $type ? \FILTER_FLAG_IPV6 : \FILTER_FLAG_IPV4,

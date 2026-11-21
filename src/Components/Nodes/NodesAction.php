@@ -53,17 +53,8 @@ final class NodesAction
 
     private function getRemoteData($url)
     {
-        if (\function_exists('curl_init')) {
-            $ch = curl_init($url);
-            curl_setopt_array($ch, [
-                \CURLOPT_RETURNTRANSFER => true,
-            ]);
-            $content = curl_exec($ch);
-            UtilsApi::compat_curl_close($ch);
+        $content = UtilsApi::get_remote_contents($url);
 
-            return json_decode($content) ?: null;
-        }
-
-        return json_decode(file_get_contents($url)) ?: null;
+        return $content ? json_decode($content) : null;
     }
 }

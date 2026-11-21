@@ -183,7 +183,7 @@ class ServerBenchmarkApi
 
     private static function getCooldown()
     {
-        return (int) UserConfigApi::get(ServerBenchmarkConstants::COOLDOWN_ID) ?: 60;
+        return UserConfigApi::serverBenchmarkCd();
     }
 
     private static function getMedian(array $arr)

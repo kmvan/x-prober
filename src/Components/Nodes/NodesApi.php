@@ -8,7 +8,7 @@ class NodesApi
 {
     public static function getUserConfigNodes()
     {
-        $items = UserConfigApi::get(NodesConstants::ID);
+        $items = UserConfigApi::nodes();
         if ( !$items || !\is_array($items)) {
             return [];
         }

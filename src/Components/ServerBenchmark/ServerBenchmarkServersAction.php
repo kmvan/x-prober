@@ -22,14 +22,11 @@ final class ServerBenchmarkServersAction
                 ->end();
         }
         foreach (ConfigApi::$config['BENCHMARKS_URLS'] as $url) {
-            $curl = curl_init($url);
-            curl_setopt($curl, \CURLOPT_RETURNTRANSFER, true);
-            $data = (string) curl_exec($curl);
-            UtilsApi::compat_curl_close($curl);
-            if ( !$data) {
+            $content = UtilsApi::get_remote_contents($url);
+            if ( !$content) {
                 continue;
             }
-            $json = json_decode($data, true);
+            $json = json_decode($content, true);
             if ( !$json) {
                 continue;
             }

@@ -31,36 +31,19 @@ final class TemperatureSensorPoll
         ];
     }
 
-    private function curl($url)
-    {
-        if ( !\function_exists('curl_init')) {
-            return (string) file_get_contents($url);
-        }
-        $ch = curl_init();
-        curl_setopt_array($ch, [
-            \CURLOPT_URL => $url,
-            \CURLOPT_RETURNTRANSFER => true,
-            \CURLOPT_TIMEOUT => 2,
-        ]);
-        $res = curl_exec($ch);
-        UtilsApi::compat_curl_close($ch);
-
-        return (string) $res;
-    }
-
     private function getItems()
     {
         $items = [];
-        $urls = UserConfigApi::get(TemperatureSensorConstants::ID) ?: [];
+        $urls = UserConfigApi::temperatureSensors();
         if (!$urls) {
             return [];
         }
         foreach ($urls as $url) {
-            $res = $this->curl($url);
-            if (!$res) {
+            $content = UtilsApi::get_remote_contents($url);
+            if (!$content) {
                 continue;
             }
-            $item = json_decode($res, true);
+            $item = json_decode($content, true);
             if (!$item || !\is_array($item)) {
                 continue;
             }

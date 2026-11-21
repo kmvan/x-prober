@@ -2,8 +2,64 @@
 
 namespace InnStudio\Prober\Components\Utils;
 
+use InnStudio\Prober\Components\UserConfig\UserConfigApi;
+
 final class UtilsApi
 {
+    public static function camelToSnake($str)
+    {
+        if (!is_string($str) || '' === $str) {
+            return $str;
+        }
+
+        $str = preg_replace('/([A-Z]+)([A-Z][a-z])/', '$1_$2', $str);
+        $str = preg_replace('/([a-z\d])([A-Z])/', '$1_$2', $str);
+
+        return strtolower($str);
+    }
+
+    public static function get_remote_contents($url)
+    {
+        $connectTimeout = UserConfigApi::curlConnectTimeout();
+        $timeout = UserConfigApi::curlTimeout();
+        $ua = UserConfigApi::curlUa();
+
+        if (\function_exists('curl_init')) {
+            $ch = curl_init();
+            curl_setopt_array($ch, [
+                \CURLOPT_URL => $url,
+                \CURLOPT_FOLLOWLOCATION => true,
+                \CURLOPT_RETURNTRANSFER => true,
+                \CURLOPT_CONNECTTIMEOUT => $connectTimeout,
+                \CURLOPT_TIMEOUT => $timeout,
+                \CURLOPT_USERAGENT => $ua,
+            ]);
+            $res = curl_exec($ch);
+
+            if (false === $res){
+                self::compat_curl_close($ch);
+                return false;
+                }
+
+            $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            self::compat_curl_close($ch);
+
+            return $status >= 200 && $status < 300 ? $res : false;
+        }
+
+        return file_get_contents(
+            $url,
+            false,
+            stream_context_create([
+                'http' => [
+                    'method'  => 'GET',
+                    'timeout' => $connectTimeout,
+                    'header'  => $ua,
+                ],
+            ])
+        );
+    }
+
     public static function compat_curl_close($handle)
     {
         if (PHP_VERSION_ID < 80000 && is_resource($handle)) {

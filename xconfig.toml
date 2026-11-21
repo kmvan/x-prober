@@ -23,7 +23,7 @@
 #
 # 参考文档 | Reference: /extensions/temperature-sensors/raspberrypi.js
 #
-# temperatureSensors = [
+# temperature_sensors = [
 #     "http://localhost:4096"
 # ]
 
@@ -34,7 +34,17 @@
 # Cooldown period between server benchmark runs (in seconds).
 # Prevents excessive load from frequent testing.
 #
-# serverBenchmarkCd = 30
+# server_benchmark_cd = 60
+
+# -----------------------------------------------------------------------------
+# 连接超时 | Connection Timeout
+# -----------------------------------------------------------------------------
+# 通过 CURL 或 file_get_content 获取远端数据超时设置。
+# curl_connect_timeout 必须小于 curl_timeout。
+
+# curl_connect_timeout = 8
+# curl_timeout = 10
+# curl_ua = "Mozilla/5.0 (X11; Linux x86_64; rv:160.0) Gecko/20100101 Firefox/160.0"
 
 # -----------------------------------------------------------------------------
 # 多节点聚合 | Multi-Node Aggregation
@@ -44,7 +54,7 @@
 #
 # 格式 | Format: ["显示名称", "节点地址"] | ["display-name", "node-url"]
 #
-nodes = [
-  ["node-1", "http://localhost:5174"],
-  ["node-3", "http://localhost:5174"],
-]
+# nodes = [
+#   ["node-1", "http://localhost:5174"],
+#   ["node-3", "http://localhost:5174"],
+# ]

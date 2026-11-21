@@ -18,18 +18,7 @@ final class UtilsLocation
     public static function getLocation($ip)
     {
         $url = "https://api.inn-studio.com/ip-location/?ip={$ip}";
-        $content = '';
-        if (\function_exists('curl_init')) {
-            $ch = curl_init();
-            curl_setopt_array($ch, [
-                \CURLOPT_URL => $url,
-                \CURLOPT_RETURNTRANSFER => true,
-            ]);
-            $content = (string) curl_exec($ch);
-            UtilsApi::compat_curl_close($ch);
-        } else {
-            $content = file_get_contents($url);
-        }
+        $content = UtilsApi::get_remote_contents($url);
         $item = json_decode($content, true) ?: null;
         if ( !$item) {
             return;
